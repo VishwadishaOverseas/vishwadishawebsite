@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViswaDisha Overseas | Premium Visa Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light: #f7fafc;
+        }
+        
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Enhanced Container Padding */
+        .page-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .page-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .page-container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item {
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .success-story {
+            transition: all 0.3s ease;
+        }
+        
+        .success-story:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .process-step {
+            position: relative;
+        }
+        
+        .process-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -30px;
+            width: 60px;
+            height: 2px;
+            background-color: #d4af37;
+        }
+        
+        .country-card {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: #d4af37;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a365d;
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #d4af37, #fbbf24);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .process-step:not(:last-child):after {
+                display: none;
+            }
+            
+            .stats-counter {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .stats-counter {
+                font-size: 1.75rem;
+            }
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* Internet Explorer 10+ */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .scrollbar-hide::-webkit-scrollbar { 
+            display: none;  /* Safari and Chrome */
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="page-container py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="./index.html" ><img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="./index.html" class="text-yellow-600 font-medium">Home</a>
+                <a href="./services.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Services</a>
+                <a href="./about.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">About Us</a>
+                <a href="./contact.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="./consultation.html" class="hidden md:block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-md transition-colors">
+                    Free Consultation
+                </a>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed inset-0 z-40 bg-white md:hidden" id="mobile-menu">
+            <div class="flex justify-between items-center p-4 border-b">
+                <div class="flex items-center">
+                    <img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto">
+                </div>
+                <button class="text-gray-700" id="close-mobile-menu">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <a href="#" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Home</a>
+                <a href="./services.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Services</a>
+                <a href="./about.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">About Us</a>
+                <a href="./contact.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Contact</a>
+                <a href="./consultation.html" class="block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-3 rounded-md text-center font-medium mt-4">
+                    Free Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Video -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-16">
+        <video autoplay muted loop class="hero-video">
+            <source src="./ViswaDishabgvideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="page-container z-10 text-center text-white animate-fade-in">
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold mb-4 sm:mb-6">Your Gateway To Global Learning</h1>
+            <p class="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 max-w-3xl mx-auto px-2">Premium visa services for UK, US, Ireland, Germany, Canada, and Australia</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md text-base sm:text-lg font-medium transition-colors">
+                    <a href="./services.html">Explore Services</a>
+                </button>
+                <button class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-6 sm:px-8 py-3 rounded-md text-base sm:text-lg font-medium transition-colors">
+                    <a href="./contact.html">Contact Us</a>
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#services" class="text-white text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 sm:py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="page-container">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Impact in Numbers</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">Over a decade of excellence in global visa services</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+                <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-passport text-blue-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <div class="stats-counter mb-2" data-count="100">0<small class="text-lg">+</small></div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Successful Applications</div>
+                    <p class="text-gray-500 text-xs mt-2 hidden sm:block">Dreams fulfilled across the globe</p>
+                </div>
+                
+                <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-chart-line text-green-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <div class="stats-counter mb-2" data-count="98">0<small class="text-lg">%</small></div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Success Rate</div>
+                    <p class="text-gray-500 text-xs mt-2 hidden sm:block">Industry-leading approval rate</p>
+                </div>
+                
+                <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-calendar-alt text-yellow-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <div class="stats-counter mb-2" data-count="2">0<small class="text-lg">+</small></div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Years Experience</div>
+                    <p class="text-gray-500 text-xs mt-2 hidden sm:block">Trusted since 2008</p>
+                </div>
+                
+                <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                        <i class="fas fa-globe-americas text-purple-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <div class="stats-counter mb-2" data-count="25">0<small class="text-lg">+</small></div>
+                    <div class="text-gray-600 font-medium text-sm sm:text-base">Countries Covered</div>
+                    <p class="text-gray-500 text-xs mt-2 hidden sm:block">Global reach, local expertise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Visa Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">We provide comprehensive visa solutions tailored to your specific needs and destination country requirements.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-blue-500">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                        <i class="fas fa-graduation-cap text-blue-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Study Visa</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Pursue your academic dreams abroad with our expert study visa guidance.</p>
+                    <a href="./services.html#study" class="text-blue-600 font-medium flex items-center text-sm sm:text-base">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-yellow-500">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                        <i class="fas fa-user text-yellow-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Visitor Visa</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Explore new destinations with our streamlined visitor visa application process.</p>
+                    <a href="./services.html#visitor" class="text-yellow-600 font-medium flex items-center text-sm sm:text-base">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-green-500">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                        <i class="fas fa-briefcase text-green-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Business Visa</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Expand your business horizons with our efficient business visa services.</p>
+                    <a href="./services.html#business" class="text-green-600 font-medium flex items-center text-sm sm:text-base">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-purple-500">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 bg-purple-100 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                        <i class="fas fa-users text-purple-600 text-lg sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Dependent Visa</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Reunite with your loved ones abroad through our dependent visa assistance.</p>
+                    <a href="./services.html#dependent" class="text-purple-600 font-medium flex items-center text-sm sm:text-base">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <!-- Process Section -->
+<section class="py-12 sm:py-20 bg-gray-100">
+    <div class="page-container">
+        <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+            <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Streamlined 6-Step Process</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">We guide you through every step of your educational journey, from career counseling to settling in.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Step 1 -->
+            <div class="process-step text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">1</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Career & Course Counselling</h3>
+                <p class="text-gray-600 text-sm sm:text-base">Expert guidance to help you choose the right career path and educational courses.</p>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="process-step text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">2</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">University Shortlisting</h3>
+                <p class="text-gray-600 text-sm sm:text-base">We help identify and select the best universities matching your profile and goals.</p>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">3</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Application & Documentation</h3>
+                <p class="text-gray-600 text-sm sm:text-base">Complete assistance with university applications and required documentation.</p>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="process-step text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">4</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Educational Loan Assistance</h3>
+                <p class="text-gray-600 text-sm sm:text-base">Guidance and support for securing educational loans and financial aid.</p>
+            </div>
+            
+            <!-- Step 5 -->
+            <div class="process-step text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">5</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Visa Guidance</h3>
+                <p class="text-gray-600 text-sm sm:text-base">Expert assistance with visa applications and interview preparation.</p>
+            </div>
+            
+            <!-- Step 6 -->
+            <div class="process-step text-center animate-fade-in">
+                <div class="bg-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg border-2 border-yellow-600">
+                    <span class="text-yellow-600 text-xl sm:text-2xl font-bold">6</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Accommodation & Part-time Assistance</h3>
+                <p class="text-gray-600 text-sm sm:text-base">Support with finding accommodation and part-time job opportunities.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    
+<!-- Popular Destinations Section -->
+<section class="py-12 sm:py-20 bg-white">
+    <div class="page-container">
+        <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+            <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Popular Destinations</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">We specialize in visa services for these top destinations with high success rates.</p>
+        </div>
+        
+        <!-- Grid Layout for Better Space Utilization -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 sm:gap-6">
+            <!-- Country 1 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/us.png" alt="USA Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">United States</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Work, Study & Business</p>
+            </div>
+            
+            <!-- Country 2 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/gb.png" alt="UK Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">United Kingdom</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Study & Work Visas</p>
+            </div>
+
+            <!-- Country 3 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/ie.png" alt="Ireland Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">Ireland</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Job Seeker & Work</p>
+            </div>
+            
+            <!-- Country 4 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/ca.png" alt="Canada Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">Canada</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Express Entry & PR</p>
+            </div>
+            
+            <!-- Country 5 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/au.png" alt="Australia Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">Australia</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Skilled Migration</p>
+            </div>
+            
+            <!-- Country 6 -->
+            <div class="country-card bg-white rounded-xl shadow-md p-4 sm:p-5 text-center hover:shadow-lg transition-all duration-300">
+                <div class="w-16 h-16 sm:w-18 sm:h-18 mx-auto mb-3 rounded-full overflow-hidden border-2 border-gray-200">
+                    <img src="https://flagcdn.com/w320/de.png" alt="Germany Flag" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-gray-800 text-sm sm:text-base mb-1">Germany</h3>
+                <p class="text-gray-600 text-xs sm:text-sm">Job Seeker & Work</p>
+            </div>
+        </div>
+        
+        <!-- Optional: View More Button -->
+        <div class="text-center mt-8 sm:mt-12">
+            <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                View All Destinations
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Success Stories Section -->
+<section class="py-12 sm:py-20 bg-gray-100">
+    <div class="page-container">
+        <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+            <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Success Stories</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">Meet our clients who achieved their dreams of studying, working, and settling abroad.</p>
+        </div>
+        
+        <!-- Success Stories Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
+            <!-- Success Story 1 -->
+            <div class="success-story bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg">
+                <div class="h-48 sm:h-64 overflow-hidden">
+                    <img src="./studentsgroupphoto.jpeg" 
+                         alt="Student graduating abroad" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-4 sm:p-6">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Jeevan's Journey to the USA</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Jeevan successfully completed his Master's in Computer Science at Western Illinois University, USA, and now works at a leading tech company.</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                            <i class="fas fa-graduation-cap text-yellow-600 text-sm sm:text-base"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm sm:text-base">Study Visa Success</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Story 2 -->
+            <div class="success-story bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg">
+                <div class="h-48 sm:h-64 overflow-hidden">
+                    <img src="./studentsgroupphoto1.jpeg" 
+                         alt="Student graduating abroad" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-4 sm:p-6">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Sravan's Journey to the UK</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Sravan successfully completed his Master's in Computer Science at Coventry University, UK, and now works at a leading tech company.</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                            <i class="fas fa-graduation-cap text-yellow-600 text-sm sm:text-base"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm sm:text-base">Study Visa Success</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Success Story 3 -->
+            <div class="success-story bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg">
+                <div class="h-48 sm:h-64 overflow-hidden">
+                    <img src="https://media.destinationnsw.com.au/sites/default/files/lookatmedam/170970l3.jpg" 
+                         alt="Family settled abroad" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-4 sm:p-6">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">The Sharma Family in Australia</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">The Sharma family successfully relocated to Sydney, Australia, where they've built a wonderful new life together.</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                            <i class="fas fa-home text-green-600 text-sm sm:text-base"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm sm:text-base">Family Settlement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hidden Success Stories (will be shown when "View More" is clicked) -->
+        <div id="more-stories" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-8 sm:mb-12">
+            <!-- Success Story 4 -->
+            <div class="success-story bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-lg">
+                <div class="h-48 sm:h-64 overflow-hidden">
+                    <img src="https://tinalawsconsulting.com/users/u19/19022/images/blog_images/woman-post-3.jpeg" 
+                         alt="Professional working abroad" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                </div>
+                <div class="p-4 sm:p-6">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Priya's Career in the UK</h3>
+                    <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">Priya secured a business visa and now leads a marketing team in London, fulfilling her career aspirations.</p>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                            <i class="fas fa-briefcase text-blue-600 text-sm sm:text-base"></i>
+                        </div>
+                        <span class="text-gray-700 font-medium text-sm sm:text-base">Business Visa Success</span>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+        
+        <!-- View More Button -->
+        <div class="text-center">
+            <button id="view-more-btn" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md font-medium transition-colors text-sm sm:text-base">
+                View More Stories
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Testimonials Section -->
+<section class="py-16 sm:py-24 bg-white">
+    <div class="page-container">
+        <div class="text-center mb-12 sm:mb-20">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">Client Testimonials</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg sm:text-xl">Hear from our satisfied clients who have successfully obtained visas through our services.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" 
+                             alt="Rahul Sharma" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Rahul Sharma</h4>
+                        <p class="text-gray-600 text-sm">Student Visa to Canada</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic text-base leading-relaxed mb-4">"ViswaDisha made my dream of studying in Canada a reality. Their guidance was exceptional throughout the entire process."</p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Priya Patel" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Priya Patel</h4>
+                        <p class="text-gray-600 text-sm">Business Visa to USA</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic text-base leading-relaxed mb-4">"The team at ViswaDisha provided excellent support for my business visa application. Highly recommended for professional services."</p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card bg-gray-50 rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full overflow-hidden mr-4">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" 
+                             alt="Anjali Mehta" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-lg">Anjali Mehta</h4>
+                        <p class="text-gray-600 text-sm">Dependent Visa to UK</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic text-base leading-relaxed mb-4">"Thanks to ViswaDisha, I reunited with my family in the UK. Their attention to detail and prompt responses were impressive."</p>
+                <div class="flex text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Country Benefits Section -->
+<section class="py-16 sm:py-24 bg-gray-50">
+    <div class="page-container">
+        <div class="text-center mb-12 sm:mb-20">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">Study Destination Highlights</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg sm:text-xl">Discover the best study opportunities across top international destinations with unique benefits and programs.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            <!-- United Kingdom -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-blue-900 to-red-600 relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/gb.png" alt="United Kingdom Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">United Kingdom</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        1–2 year Master's programs, global recognition, strong academics and post-study work opportunities.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Business</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">IT</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Engineering</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">Global recognition with strong industry connections</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- United States -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-red-600 to-blue-900 relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/us.png" alt="United States Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">United States</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        World's top-ranked universities, cutting-edge research and excellent networking opportunities across industries.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">STEM</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Management</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-medium">Analytics</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">World-class research and industry networking</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canada -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-red-600 to-white relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/ca.png" alt="Canada Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">Canada</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        Quality education, welcoming environment, post-study work and PR-friendly pathways for graduates.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Computer Science</span>
+                        <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm font-medium">Healthcare</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Business</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">PR-friendly pathways with excellent quality of life</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Australia -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-blue-600 to-red-600 relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/au.png" alt="Australia Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">Australia</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        High employability, excellent universities and post-study work options in a vibrant and safe environment.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">IT</span>
+                        <span class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm font-medium">Nursing</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Engineering</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">High employability in a vibrant, safe environment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Germany -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-yellow-500 to-black relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/de.png" alt="Germany Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">Germany</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        Low or no tuition fees at many public universities and a strong focus on engineering and technology.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm font-medium">Mechanical</span>
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Automotive</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Computer Science</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">Low tuition fees with strong engineering focus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ireland -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
+                <div class="h-48 bg-gradient-to-br from-green-600 to-white relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center p-4">
+                        <img src="https://flagcdn.com/w320/ie.png" alt="Ireland Flag" class="w-32 h-20 object-cover rounded-lg shadow-lg">
+                    </div>
+                    <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full">
+                        <h3 class="font-bold text-gray-800 text-lg">Ireland</h3>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <p class="text-gray-700 mb-6 text-base leading-relaxed">
+                        Growing tech hub with strong industry connections and post-study work visas for graduates.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">IT</span>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Data</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Finance</span>
+                    </div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                        <p class="text-yellow-700 text-sm font-medium">Growing tech hub with strong industry connections</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 sm:py-24 bg-white">
+    <div class="page-container">
+        <div class="text-center mb-12 sm:mb-20">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg sm:text-xl">Find answers to common questions about our visa services and processes.</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+            <!-- FAQ 1 -->
+            <div class="mb-8 border-b border-gray-200 pb-8">
+                <button class="flex justify-between items-center w-full text-left font-semibold text-gray-800 focus:outline-none text-lg">
+                    <span>How long does the visa process typically take?</span>
+                    <i class="fas fa-chevron-down text-yellow-600"></i>
+                </button>
+                <div class="mt-4 text-gray-600 text-base leading-relaxed">
+                    <p>Processing times vary by country and visa type. Generally, tourist visas take 2-4 weeks, while study and work visas can take 8-12 weeks. We provide estimated timelines during your consultation.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ 2 -->
+            <div class="mb-8 border-b border-gray-200 pb-8">
+                <button class="flex justify-between items-center w-full text-left font-semibold text-gray-800 focus:outline-none text-lg">
+                    <span>What documents do I need for a visa application?</span>
+                    <i class="fas fa-chevron-down text-yellow-600"></i>
+                </button>
+                <div class="mt-4 text-gray-600 text-base leading-relaxed">
+                    <p>Document requirements vary by visa type and destination country. Common documents include passport, photographs, financial statements, employment letters, and educational certificates. We provide a customized checklist for your specific case.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ 3 -->
+            <div class="mb-8 border-b border-gray-200 pb-8">
+                <button class="flex justify-between items-center w-full text-left font-semibold text-gray-800 focus:outline-none text-lg">
+                    <span>What is your success rate for visa approvals?</span>
+                    <i class="fas fa-chevron-down text-yellow-600"></i>
+                </button>
+                <div class="mt-4 text-gray-600 text-base leading-relaxed">
+                    <p>We maintain a 98% success rate across all visa categories. Our thorough document verification and application preparation significantly increase approval chances compared to self-applications.</p>
+                </div>
+            </div>
+            
+            <!-- FAQ 4 -->
+            <div class="mb-8">
+                <button class="flex justify-between items-center w-full text-left font-semibold text-gray-800 focus:outline-none text-lg">
+                    <span>How can I choose the best university?</span>
+                    <i class="fas fa-chevron-down text-yellow-600"></i>
+                </button>
+                <div class="mt-4 text-gray-600 text-base leading-relaxed">
+                    <p>Our experts consider multiple factors including your academic profile, career goals, budget, preferred location, and university rankings to shortlist the best-fit universities for you. We provide personalized guidance based on your specific needs and aspirations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 sm:py-24 bg-gradient-to-r from-blue-900 to-purple-800 text-white">
+    <div class="page-container text-center">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">Ready to Begin Your Journey?</h2>
+        <p class="text-xl sm:text-2xl mb-8 max-w-3xl mx-auto">Contact us today for a free consultation and take the first step towards your international dreams.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+            <a href="./consultation.html" class="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 rounded-lg text-lg font-medium transition-colors inline-block">
+                Book Consultation
+            </a>
+            <a href="./contact.html" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-8 py-4 rounded-lg text-lg font-medium transition-colors inline-block">
+                Call Us Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 sm:py-16">
+    <div class="page-container">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Viswa<span class="text-yellow-600">Disha</span></h3>
+                <p class="text-gray-400 text-base leading-relaxed mb-6">Your trusted partner for global visa solutions since 2010.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-lg">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-4">
+                    <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors text-base">Home</a></li>
+                    <li><a href="./services.html" class="text-gray-400 hover:text-white transition-colors text-base">Services</a></li>
+                    <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors text-base">About Us</a></li>
+                    <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors text-base">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold mb-6">Services</h4>
+                <ul class="space-y-4">
+                    <li><a href="./services.html#study" class="text-gray-400 hover:text-white transition-colors text-base">Study Visa</a></li>
+                    <li><a href="./services.html#visitor" class="text-gray-400 hover:text-white transition-colors text-base">Visitor Visa</a></li>
+                    <li><a href="./services.html#business" class="text-gray-400 hover:text-white transition-colors text-base">Business Visa</a></li>
+                    <li><a href="./services.html#dependent" class="text-gray-400 hover:text-white transition-colors text-base">Dependent Visa</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold mb-6">Contact Info</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-yellow-600 mt-1 mr-3"></i>
+                        <span class="text-gray-400 text-base">Hyderabad, Kapra, ECIL, Telangana, Hyd - 500062</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone text-yellow-600 mr-3"></i>
+                        <span class="text-gray-400 text-base">+91 99519 99907</span> 
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone text-yellow-600 mr-3"></i>
+                        <span class="text-gray-400 text-base">+91 81859 01086</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope text-yellow-600 mr-3"></i>
+                        <span class="text-gray-400 text-base">reach@viswadisha.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+            <p class="text-base">&copy; 2025 ViswaDisha Overseas. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Simple animation on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Counter animation for stats
+            const counters = document.querySelectorAll('.stats-counter');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText.replace(/[^0-9]/g, '');
+                    
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerHTML = Math.ceil(count + inc) + (counter.innerHTML.includes('%') ? '<small class="text-lg">%</small>' : 
+                            counter.innerHTML.includes('+') ? '<small class="text-lg">+</small>' : '');
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerHTML = target + (counter.innerHTML.includes('%') ? '<small class="text-lg">%</small>' : 
+                            counter.innerHTML.includes('+') ? '<small class="text-lg">+</small>' : '');
+                    }
+                };
+                
+                updateCount();
+            });
+
+            // FAQ accordion functionality
+            const faqButtons = document.querySelectorAll('.border-b button');
+            
+            faqButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+                    
+                    // Toggle content visibility
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+        const viewMoreBtn = document.getElementById('view-more-btn');
+        const moreStories = document.getElementById('more-stories');
+        
+        viewMoreBtn.addEventListener('click', function() {
+            if (moreStories.classList.contains('hidden')) {
+                // Show more stories
+                moreStories.classList.remove('hidden');
+                moreStories.classList.add('grid');
+                viewMoreBtn.textContent = 'View Less Stories';
+                
+                // Smooth scroll to the newly revealed content
+                moreStories.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                // Hide more stories
+                moreStories.classList.add('hidden');
+                moreStories.classList.remove('grid');
+                viewMoreBtn.textContent = 'View More Stories';
+                
+                // Scroll back to the button position
+                viewMoreBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    });
+</script>
+</body>
+</html>

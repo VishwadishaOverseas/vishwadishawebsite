@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Presence Map</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .country-base {
+            fill: #d1d5db;
+            stroke: #9ca3af;
+            stroke-width: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .country-highlight {
+            fill: #3b82f6;
+            stroke: #1d4ed8;
+            stroke-width: 1.5;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+        }
+
+        .country-highlight.active {
+            animation: countryAppear 1s ease-out forwards;
+        }
+
+        @keyframes countryAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .marker {
+            fill: #ffffff;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+            opacity: 0;
+        }
+
+        .marker.active {
+            animation: markerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes markerPulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.4);
+            }
+        }
+
+        .country-popup {
+            position: absolute;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .country-popup::before {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid #1d4ed8;
+        }
+
+        .country-popup.show {
+            animation: popupShow 0.5s ease-out forwards;
+        }
+
+        @keyframes popupShow {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .country-popup.hide {
+            animation: popupHide 0.5s ease-out forwards;
+        }
+
+        @keyframes popupHide {
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        .flag {
+            font-size: 24px;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.5s forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="map-wrapper">
+        <div class="title">Our Global Presence</div>
+        <div class="subtitle">Serving students across 6 countries worldwide</div>
+        
+        <div class="map-container" id="mapContainer">
+            <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <!-- World continents (base map) -->
+                
+                <!-- North America -->
+                <path class="country-base" d="M 80,150 Q 120,130 160,140 L 180,160 Q 200,180 210,220 L 200,280 Q 180,300 150,290 L 100,270 Q 80,240 85,200 Z"/>
+                <path class="country-base" d="M 85,90 Q 120,70 160,80 L 180,100 Q 190,120 185,135 L 160,138 Q 120,128 100,110 Z"/>
+                
+                <!-- South America -->
+                <path class="country-base" d="M 180,320 Q 200,310 215,325 L 225,380 Q 220,430 200,450 L 175,445 Q 165,410 170,370 Z"/>
+                
+                <!-- Europe -->
+                <path class="country-base" d="M 460,120 Q 490,110 520,115 L 540,135 Q 545,160 535,175 L 510,180 Q 480,175 465,155 Z"/>
+                
+                <!-- Africa -->
+                <path class="country-base" d="M 480,220 Q 520,210 550,220 L 570,260 Q 575,320 560,360 L 530,365 Q 500,340 490,290 Z"/>
+                
+                <!-- Asia -->
+                <path class="country-base" d="M 580,100 Q 650,85 720,100 L 780,130 Q 800,180 790,240 L 750,260 Q 680,255 620,230 Q 580,200 575,150 Z"/>
+                
+                <!-- Australia -->
+                <path class="country-base" d="M 720,380 Q 760,375 800,385 L 820,420 Q 815,445 790,450 L 750,445 Q 725,425 720,400 Z"/>
+
+                <!-- Highlighted Countries -->
+                <!-- USA -->
+                <path class="country-highlight" id="usa" d="M 80,150 Q 120,130 160,140 L 180,160 Q 200,180 210,220 L 200,280 Q 180,300 150,290 L 100,270 Q 80,240 85,200 Z"/>
+                <circle class="marker" id="usa-marker" cx="145" cy="215" r="8"/>
+                
+                <!-- Canada -->
+                <path class="country-highlight" id="canada" d="M 85,90 Q 120,70 160,80 L 180,100 Q 190,120 185,135 L 160,138 Q 120,128 100,110 Z"/>
+                <circle class="marker" id="canada-marker" cx="140" cy="105" r="8"/>
+                
+                <!-- UK -->
+                <path class="country-highlight" id="uk" d="M 455,125 L 470,122 L 475,140 L 465,145 Z"/>
+                <circle class="marker" id="uk-marker" cx="465" cy="133" r="8"/>
+                
+                <!-- Ireland -->
+                <path class="country-highlight" id="ireland" d="M 440,128 L 452,126 L 450,142 L 442,143 Z"/>
+                <circle class="marker" id="ireland-marker" cx="446" cy="135" r="8"/>
+                
+                <!-- Germany -->
+                <path class="country-highlight" id="germany" d="M 490,135 L 510,132 L 515,155 L 495,158 Z"/>
+                <circle class="marker" id="germany-marker" cx="502" cy="145" r="8"/>
+                
+                <!-- Australia -->
+                <path class="country-highlight" id="australia" d="M 720,380 Q 760,375 800,385 L 820,420 Q 815,445 790,450 L 750,445 Q 725,425 720,400 Z"/>
+                <circle class="marker" id="australia-marker" cx="770" cy="415" r="8"/>
+            </svg>
+            
+            <!-- Country Popups -->
+            <div class="country-popup" id="popup-usa"><span class="flag">🇺🇸</span>United States</div>
+            <div class="country-popup" id="popup-canada"><span class="flag">🇨🇦</span>Canada</div>
+            <div class="country-popup" id="popup-uk"><span class="flag">🇬🇧</span>United Kingdom</div>
+            <div class="country-popup" id="popup-ireland"><span class="flag">🇮🇪</span>Ireland</div>
+            <div class="country-popup" id="popup-germany"><span class="flag">🇩🇪</span>Germany</div>
+            <div class="country-popup" id="popup-australia"><span class="flag">🇦🇺</span>Australia</div>
+        </div>
+    </div>
+
+    <script>
+        const countries = [
+            { id: 'usa', x: '14.5%', y: '33%', delay: 500 },
+            { id: 'canada', x: '14%', y: '15%', delay: 1200 },
+            { id: 'uk', x: '46.5%', y: '20%', delay: 1900 },
+            { id: 'ireland', x: '44.6%', y: '20.5%', delay: 2600 },
+            { id: 'germany', x: '50.2%', y: '22%', delay: 3300 },
+            { id: 'australia', x: '77%', y: '67%', delay: 4000 }
+        ];
+
+        function animateCountries() {
+            countries.forEach(country => {
+                setTimeout(() => {
+                    // Activate country highlight
+                    const countryEl = document.getElementById(country.id);
+                    countryEl.classList.add('active');
+                    
+                    // Activate marker
+                    const markerEl = document.getElementById(`${country.id}-marker`);
+                    markerEl.classList.add('active');
+                    
+                    // Show popup
+                    const popup = document.getElementById(`popup-${country.id}`);
+                    popup.style.left = country.x;
+                    popup.style.top = country.y;
+                    popup.classList.add('show');
+                    
+                    // Hide popup after 2 seconds
+                    setTimeout(() => {
+                        popup.classList.remove('show');
+                        popup.classList.add('hide');
+                        setTimeout(() => {
+                            popup.classList.remove('hide');
+                        }, 500);
+                    }, 2000);
+                    
+                }, country.delay);
+            });
+            
+            // Restart animation after all countries are shown
+            setTimeout(() => {
+                // Reset all
+                document.querySelectorAll('.country-highlight, .marker').forEach(el => {
+                    el.classList.remove('active');
+                });
+                // Restart
+                setTimeout(animateCountries, 1000);
+            }, 7000);
+        }
+
+        // Start animation after page load
+        setTimeout(animateCountries, 1000);
+    </script>
+</body>
+</html>

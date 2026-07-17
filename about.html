@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ViswaDisha Overseas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light: #f7fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+                /* Enhanced Container Padding */
+        .page-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .page-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .page-container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .about-hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: #d4af37;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -0.5rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: #d4af37;
+        }
+        
+        .team-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .stat-card {
+            transition: transform 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #d4af37, #fbbf24);
+        }
+        
+        .value-card {
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .globe-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+        }
+        
+        .globe {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #1a365d, #2d3748, #4a5568, #2d3748, #1a365d);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+        }
+        
+        .globe:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+        }
+        
+        .globe-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            top: 50%;
+            left: 0;
+        }
+        
+        .globe-line:nth-child(2) {
+            transform: rotate(45deg);
+        }
+        
+        .globe-line:nth-child(3) {
+            transform: rotate(90deg);
+        }
+        
+        .globe-line:nth-child(4) {
+            transform: rotate(135deg);
+        }
+        
+        .pulse-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d4af37;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            
+            100% {
+                transform: scale(0.8);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+        
+        .mission-bg {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .stats-counter {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .journey-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .journey-card:hover {
+            transform: translateX(10px);
+            border-left-color: #d4af37;
+        }
+
+        @media (max-width: 768px) {
+            .globe-container {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="page-container py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="./index.html" ><img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="./index.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Home</a>
+                <a href="./services.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Services</a>
+                <a href="./about.html" class="text-yellow-600 font-medium">About Us</a>
+                <a href="./contact.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="./consultation.html" class="hidden md:block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-md transition-colors">
+                    Free Consultation
+                </a>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed inset-0 z-40 bg-white md:hidden" id="mobile-menu">
+            <div class="flex justify-between items-center p-4 border-b">
+                <div class="flex items-center">
+                    <img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto">
+                </div>
+                <button class="text-gray-700" id="close-mobile-menu">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <a href="#" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Home</a>
+                <a href="./services.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Services</a>
+                <a href="./about.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">About Us</a>
+                <a href="./contact.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Contact</a>
+                <a href="./consultation.html" class="block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-3 rounded-md text-center font-medium mt-4">
+                    Free Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero pt-32 pb-20 text-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="max-w-3xl animate-fade-in">
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6">Guiding Your Global Journey</h1>
+                    <p class="text-lg sm:text-xl mb-6 sm:mb-8 font-light">For over a decade, ViswaDisha Overseas has been the trusted partner for thousands seeking to explore, study, work, and settle abroad.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-3 rounded-md font-medium transition-colors">
+                            Our Story
+                        </button>
+                        <button class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-6 py-3 rounded-md font-medium transition-colors">
+                            Meet Our Team
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 sm:py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                    <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Impact in Numbers</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">The tangible results of our dedication to client success over the years.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+                    <!-- Stat 1 -->
+                    <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-passport text-blue-600 text-lg sm:text-2xl"></i>
+                        </div>
+                        <div class="stats-counter text-2xl sm:text-4xl mb-2 text-gray-800">100+</div>
+                        <div class="text-gray-600 font-medium text-sm sm:text-base">Successful Visa Applications</div>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-calendar-alt text-green-600 text-lg sm:text-2xl"></i>
+                        </div>
+                        <div class="stats-counter text-2xl sm:text-4xl mb-2 text-gray-800">2+</div>
+                        <div class="text-gray-600 font-medium text-sm sm:text-base">Years of Excellence</div>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-chart-line text-yellow-600 text-lg sm:text-2xl"></i>
+                        </div>
+                        <div class="stats-counter text-2xl sm:text-4xl mb-2 text-gray-800">98<small class="text-lg">%</small></div>
+                        <div class="text-gray-600 font-medium text-sm sm:text-base">Success Rate</div>
+                    </div>
+                    
+                    <!-- Stat 4 -->
+                    <div class="stat-card bg-white rounded-xl shadow-md p-4 sm:p-6 text-center animate-fade-in">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-globe-americas text-purple-600 text-lg sm:text-2xl"></i>
+                        </div>
+                        <div class="stats-counter text-2xl sm:text-4xl mb-2 text-gray-800">25+<small class="text-lg">+</small></div>
+                        <div class="text-gray-600 font-medium text-sm sm:text-base">Countries We Serve</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+                    <div class="animate-fade-in">
+                        <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">Our Story</h2>
+                        <p class="text-gray-700 mb-4 sm:mb-6 text-sm sm:text-base font-light">Founded in 2023, ViswaDisha Overseas emerged with a strong commitment to offering dependable support to students aspiring to study abroad. What began as a small consultancy has evolved into a respected bridge connecting learners to global academic and cultural opportunities.</p>
+                        <p class="text-gray-700 mb-6 sm:mb-8 text-sm sm:text-base font-light">Our name, "ViswaDisha," meaning "Global Direction," reflects our core purpose—guiding ambitious students toward international education pathways that broaden their horizons and shape their future. Over the years, we’ve helped students secure admissions to renowned institutions worldwide, contributing to their growth in an increasingly interconnected world.</p>
+                        
+                        <div class="bg-gray-100 rounded-xl p-4 sm:p-6 border-l-4 border-yellow-500">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Our Mission</h3>
+                            <p class="text-gray-700 text-sm sm:text-base font-light">To empower students with trustworthy guidance and personalized support as they pursue global educational opportunities, serving as a reliable gateway to world-class learning and cultural experiences.</p>
+                        </div>
+
+                        <div class="bg-gray-100 rounded-xl p-4 sm:p-6 border-l-4 border-blue-500 mt-6">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Our Vision</h3>
+                            <p class="text-gray-700 text-sm sm:text-base font-light">To be the most trusted partner for aspiring learners seeking international education, recognized for providing transformative global pathways and fostering success in a connected world.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <div class="globe-container floating">
+                            <div class="globe">
+                                <div class="globe-line"></div>
+                                <div class="globe-line"></div>
+                                <div class="globe-line"></div>
+                                <div class="globe-line"></div>
+                                
+                                <!-- Pulse dots representing our global presence -->
+                                <div class="pulse-dot" style="top: 30%; left: 60%;"></div>
+                                <div class="pulse-dot" style="top: 50%; left: 20%;"></div>
+                                <div class="pulse-dot" style="top: 70%; left: 70%;"></div>
+                                <div class="pulse-dot" style="top: 40%; left: 40%;"></div>
+                                <div class="pulse-dot" style="top: 60%; left: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-12 sm:py-20 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Journey</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">Milestones in our growth and development over the years.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="journey-card timeline-item mb-8 sm:mb-12 bg-white rounded-xl p-4 sm:p-6 shadow-sm">
+                    <div class="timeline-dot"></div>
+                    <div class="text-yellow-600 font-bold mb-2 text-sm sm:text-base">2023</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Foundation & Vision</h3>
+                    <p class="text-gray-700 text-sm sm:text-base">ViswaDisha Overseas was founded with a clear vision to empower students with trustworthy guidance for global educational opportunities. Established our core values of personalized support and reliable pathways to world-class learning.</p>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="journey-card timeline-item mb-8 sm:mb-12 bg-white rounded-xl p-4 sm:p-6 shadow-sm">
+                    <div class="timeline-dot"></div>
+                    <div class="text-yellow-600 font-bold mb-2 text-sm sm:text-base">2024</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Rapid Growth & Expansion</h3>
+                    <p class="text-gray-700 text-sm sm:text-base">Achieved significant milestones with 100+ successful student applications and expanded our services to cover 25+ countries. Built a reputation for our 98% success rate and comprehensive educational support services.</p>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="journey-card timeline-item mb-8 sm:mb-12 bg-white rounded-xl p-4 sm:p-6 shadow-sm">
+                    <div class="timeline-dot"></div>
+                    <div class="text-yellow-600 font-bold mb-2 text-sm sm:text-base">2025</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Digital Innovation & Global Recognition</h3>
+                    <p class="text-gray-700 text-sm sm:text-base">Launched advanced digital platforms for seamless student counseling and application management. Strengthened partnerships with prestigious international institutions and enhanced our transformative global pathways.</p>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="journey-card timeline-item bg-white rounded-xl p-4 sm:p-6 shadow-sm">
+                    <div class="timeline-dot"></div>
+                    <div class="text-yellow-600 font-bold mb-2 text-sm sm:text-base">Present</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Trusted Educational Partner</h3>
+                    <p class="text-gray-700 text-sm sm:text-base">Now recognized as a trusted partner for aspiring learners seeking international education. Continuing to foster success in a connected world while maintaining our commitment to ethical, personalized educational guidance and transformative global experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-12 sm:py-20 mission-bg text-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                    <h2 class="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4">Our Values</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base font-light">The principles that guide our work and define our company culture.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Value 1 -->
+                    <div class="value-card bg-white bg-opacity-10 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-handshake text-yellow-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Integrity</h3>
+                        <p class="text-gray-300 text-sm sm:text-base font-light">We believe in transparent, honest communication and ethical practices in all our dealings.</p>
+                    </div>
+                    
+                    <!-- Value 2 -->
+                    <div class="value-card bg-white bg-opacity-10 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-bullseye text-blue-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Excellence</h3>
+                        <p class="text-gray-300 text-sm sm:text-base font-light">We strive for the highest standards in service delivery and client satisfaction.</p>
+                    </div>
+                    
+                    <!-- Value 3 -->
+                    <div class="value-card bg-white bg-opacity-10 rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-heart text-green-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3">Empathy</h3>
+                        <p class="text-gray-300 text-sm sm:text-base font-light">We understand the emotional journey of relocating abroad and provide compassionate support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                    <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Meet Our Leadership</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">The experienced professionals guiding ViswaDisha Overseas toward continued success.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="team-card bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="h-48 sm:h-64 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                            <i class="fas fa-user text-white text-4xl sm:text-6xl"></i>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1">Rajesh Kumar</h3>
+                            <p class="text-yellow-600 font-medium mb-2 sm:mb-3 text-sm sm:text-base">Founder & CEO</p>
+                            <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base font-light">With over 15 years in the immigration industry, Rajesh founded ViswaDisha with a vision to make global education accessible.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="fab fa-twitter text-sm sm:text-base"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Member 2 -->
+                    <div class="team-card bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="h-48 sm:h-64 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                            <i class="fas fa-user text-white text-4xl sm:text-6xl"></i>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1">Priya Sharma</h3>
+                            <p class="text-yellow-600 font-medium mb-2 sm:mb-3 text-sm sm:text-base">Director of Operations</p>
+                            <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base font-light">Priya brings 12 years of experience in visa processing and client relations, ensuring smooth operations across all departments.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="fab fa-twitter text-sm sm:text-base"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Member 3 -->
+                    <div class="team-card bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="h-48 sm:h-64 bg-gradient-to-r from-yellow-400 to-red-500 flex items-center justify-center">
+                            <i class="fas fa-user text-white text-4xl sm:text-6xl"></i>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1">Amit Patel</h3>
+                            <p class="text-yellow-600 font-medium mb-2 sm:mb-3 text-sm sm:text-base">Head of Visa Consultancy</p>
+                            <p class="text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base font-light">Amit specializes in complex visa cases with expertise in US and Canadian immigration laws and procedures.</p>
+                            <div class="flex space-x-3">
+                                <a href="#" class="text-gray-400 hover:text-blue-600 transition-colors">
+                                    <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                                    <i class="fab fa-twitter text-sm sm:text-base"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8 sm:mt-12">
+                    <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md font-medium transition-colors text-sm sm:text-base">
+                        View Full Team
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 sm:py-20 bg-gradient-to-r from-blue-900 to-purple-800 text-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <h2 class="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6">Ready to Start Your Journey?</h2>
+                <p class="text-lg sm:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto font-light">Join thousands of successful clients who have trusted ViswaDisha Overseas with their international dreams.</p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <button class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md text-sm sm:text-lg font-medium transition-colors">
+                        Book Free Consultation
+                    </button>
+                    <button class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-6 sm:px-8 py-3 rounded-md text-sm sm:text-lg font-medium transition-colors">
+                        Contact Our Team
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Viswa<span class="text-yellow-600">Disha</span></h3>
+                        <p class="text-gray-400 text-sm sm:text-base">Your trusted partner for global visa solutions since 2010.</p>
+                        <div class="flex space-x-4 mt-4 sm:mt-6">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-facebook-f text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-twitter text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-instagram text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Home</a></li>
+                            <li><a href="./services.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Services</a></li>
+                            <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">About Us</a></li>
+                            <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Services</h4>
+                        <ul class="space-y-2">
+                            <li><a href="./services.html#study" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Study Visa</a></li>
+                            <li><a href="./services.html#visitor" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Visitor Visa</a></li>
+                            <li><a href="./services.html#business" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Business Visa</a></li>
+                            <li><a href="./services.html#dependent" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Dependent Visa</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Contact Info</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">Hyderabad, Kapra, ECIL, Telangana, Hyd - 500062</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">+91 99519 99907</span> 
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">+91 81859 01086</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-envelope text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">reach@viswadisha.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-gray-400">
+                    <p class="text-sm sm:text-base">&copy; 2025 ViswaDisha Overseas. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Simple animation on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

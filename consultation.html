@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation | ViswaDisha Overseas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light: #f7fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+                /* Enhanced Container Padding */
+        .page-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .page-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .page-container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .consultation-hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-icon {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .consultation-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .consultation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .step-active {
+            background-color: #d4af37;
+            color: white;
+        }
+        
+        .step-inactive {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .step-completed {
+            background-color: #48bb78;
+            color: white;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .calendar-day {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+        }
+        
+        .calendar-day:hover {
+            background-color: #edf2f7;
+        }
+        
+        .calendar-day.selected {
+            background-color: #d4af37;
+            color: white;
+        }
+        
+        .calendar-day.disabled {
+            color: #cbd5e0;
+            cursor: not-allowed;
+        }
+        
+        .time-slot {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+        
+        .time-slot:hover {
+            border-color: #d4af37;
+            background-color: #fefce8;
+        }
+        
+        .time-slot.selected {
+            background-color: #d4af37;
+            color: white;
+            border-color: #d4af37;
+        }
+        
+        .consultant-card {
+            transition: all 0.3s ease;
+        }
+        
+        .consultant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .consultant-card.selected {
+            border: 2px solid #d4af37;
+            transform: scale(1.02);
+        }
+        
+        .service-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .service-option:hover {
+            border-color: #d4af37;
+            background-color: #fefce8;
+        }
+        
+        .service-option.selected {
+            border-color: #d4af37;
+            background-color: #fefce8;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #d4af37;
+            transition: width 0.5s ease;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Mobile responsive improvements */
+        @media (max-width: 768px) {
+            .step-indicator {
+                width: 32px;
+                height: 32px;
+                margin-right: 0.75rem;
+                font-size: 0.875rem;
+            }
+            
+            .service-option {
+                padding: 1rem;
+            }
+            
+            .consultant-card {
+                padding: 0.75rem;
+            }
+            
+            .calendar-day {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+            
+            .time-slot {
+                padding: 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .step-indicator {
+                width: 28px;
+                height: 28px;
+                margin-right: 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Custom select styling */
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+        
+        .custom-select select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: white;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .custom-select::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #6b7280;
+        }
+        
+        /* Form input focus states */
+        .form-input:focus {
+            outline: none;
+            ring: 2px;
+            ring-color: #d4af37;
+            border-color: #d4af37;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="page-container py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="./index.html" ><img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="./index.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Home</a>
+                <a href="./services.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Services</a>
+                <a href="./about.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">About Us</a>
+                <a href="./contact.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="./consultation.html" class="hidden md:block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-md transition-colors">
+                    Free Consultation
+                </a>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed inset-0 z-40 bg-white md:hidden" id="mobile-menu">
+            <div class="flex justify-between items-center p-4 border-b">
+                <div class="flex items-center">
+                    <img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto">
+                </div>
+                <button class="text-gray-700" id="close-mobile-menu">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <a href="#" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Home</a>
+                <a href="./services.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Services</a>
+                <a href="./about.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">About Us</a>
+                <a href="./contact.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Contact</a>
+                <a href="./consultation.html" class="block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-3 rounded-md text-center font-medium mt-4">
+                    Free Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Consultation Hero Section -->
+    <section class="consultation-hero pt-32 pb-20 text-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="max-w-3xl animate-fade-in">
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6">Book Your Free Consultation</h1>
+                    <p class="text-lg sm:text-xl mb-6 sm:mb-8">Begin your global journey with expert guidance. Schedule a personalized consultation with our visa specialists today.</p>
+                    <div class="flex items-center space-x-4 text-base sm:text-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-yellow-400 mr-2"></i>
+                            <span>30 Minutes</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-user-check text-yellow-400 mr-2"></i>
+                            <span>Expert Visa Consultant</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-rupee-sign text-yellow-400 mr-2"></i>
+                            <span>Completely Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Process -->
+    <section class="py-12 sm:py-16 bg-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 sm:mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3 sm:mb-4">How Our Consultation Works</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">A simple 4-step process to get you started on your visa journey</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                    <!-- Step 1 -->
+                    <div class="text-center">
+                        <div class="floating-icon w-16 h-16 sm:w-20 sm:h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-calendar-check text-yellow-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">1. Book Appointment</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Select your preferred date, time, and consultation mode</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="text-center">
+                        <div class="floating-icon w-16 h-16 sm:w-20 sm:h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-file-alt text-blue-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">2. Share Details</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Provide basic information about your visa requirements</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="text-center">
+                        <div class="floating-icon w-16 h-16 sm:w-20 sm:h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-users text-green-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">3. Meet Expert</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Consult with our visa specialist via your preferred mode</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="text-center">
+                        <div class="floating-icon w-16 h-16 sm:w-20 sm:h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-route text-purple-600 text-xl sm:text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">4. Get Roadmap</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Receive personalized visa strategy and next steps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="py-12 sm:py-20 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl sm:rounded-2xl shadow-lg overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+                </div>
+                
+                <!-- Step Indicator -->
+                <div class="p-4 sm:p-8 border-b border-gray-200">
+                    <div class="flex items-center justify-between overflow-x-auto pb-2">
+                        <div class="flex items-center min-w-max">
+                            <div class="step-indicator step-active">1</div>
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-900">Service Selection</div>
+                                <div class="text-gray-500">Choose your visa type</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center min-w-max mx-4">
+                            <div class="step-indicator step-inactive">2</div>
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-500">Consultant & Time</div>
+                                <div class="text-gray-500">Pick date & expert</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center min-w-max mx-4">
+                            <div class="step-indicator step-inactive">3</div>
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-500">Your Details</div>
+                                <div class="text-gray-500">Contact information</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center min-w-max">
+                            <div class="step-indicator step-inactive">4</div>
+                            <div class="text-sm">
+                                <div class="font-medium text-gray-500">Confirmation</div>
+                                <div class="text-gray-500">Review & book</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Steps -->
+                <div class="p-4 sm:p-8">
+                    <!-- Step 1: Service Selection -->
+                    <div id="step-1" class="form-step active">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Select Your Visa Service</h3>
+                        <p class="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">Choose the type of visa consultation you need. Our experts will provide tailored advice based on your selection.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+
+
+                             <!-- Service Option 2 -->
+                            <div class="service-option" data-service="study">
+                                <div class="flex items-start mb-3 sm:mb-4">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                                        <i class="fas fa-graduation-cap text-green-600 text-sm sm:text-base"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-gray-800">Study Visa</h4>
+                                        <p class="text-gray-600 text-xs sm:text-sm">University admissions, student visa</p>
+                                    </div>
+                                </div>
+                                <ul class="text-xs sm:text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>University selection</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Application assistance</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Visa documentation</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Service Option 1 -->
+                            <div class="service-option" data-service="visitor">
+                                <div class="flex items-start mb-3 sm:mb-4">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                                        <i class="fas fa-user text-blue-600 text-sm sm:text-base"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-gray-800">Visitor Visa</h4>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Tourism, family visits, short stays</p>
+                                    </div>
+                                </div>
+                                <ul class="text-xs sm:text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Document checklist</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Application guidance</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Interview preparation</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                           
+                            
+                            <!-- Service Option 3 -->
+                            <div class="service-option" data-service="business">
+                                <div class="flex items-start mb-3 sm:mb-4">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                                        <i class="fas fa-briefcase text-purple-600 text-sm sm:text-base"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-gray-800">Business Visa</h4>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Work, conferences, business meetings</p>
+                                    </div>
+                                </div>
+                                <ul class="text-xs sm:text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Business documentation</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Invitation letter assistance</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Corporate visa solutions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Service Option 4 -->
+                            <div class="service-option" data-service="dependent">
+                                <div class="flex items-start mb-3 sm:mb-4">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-3 sm:mr-4">
+                                        <i class="fas fa-users text-yellow-600 text-sm sm:text-base"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base sm:text-lg font-bold text-gray-800">Dependent Visa</h4>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Family sponsorship, reunification</p>
+                                    </div>
+                                </div>
+                                <ul class="text-xs sm:text-sm text-gray-600 space-y-1">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Relationship documentation</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Sponsor requirements</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-2 text-xs"></i>
+                                        <span>Application processing</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button id="next-to-step-2" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Next: Select Consultant & Time
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Consultant & Time Selection -->
+                    <div id="step-2" class="form-step">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Select Consultant & Time</h3>
+                        <p class="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">Choose your preferred visa expert and available time slot for the consultation.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                            <!-- Consultant Selection -->
+                            <div class="lg:col-span-2">
+                                <h4 class="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">Available Consultants</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
+                                    <!-- Consultant 1 -->
+                                    <div class="consultant-card bg-white border border-gray-200 rounded-xl p-3 sm:p-4 cursor-pointer" data-consultant="rajesh">
+                                        <div class="flex items-center mb-2 sm:mb-3">
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                                                <i class="fas fa-user text-blue-600 text-sm sm:text-base"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-gray-800 text-sm sm:text-base">Rajesh Kumar</h5>
+                                                <p class="text-gray-600 text-xs sm:text-sm">USA & Canada Expert</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center text-xs sm:text-sm text-gray-600 mb-1 sm:mb-2">
+                                            <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                            <span class="font-medium">4.9</span>
+                                            <span class="mx-1">•</span>
+                                            <span>12 years experience</span>
+                                        </div>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Specialized in student and work visas for North America.</p>
+                                    </div>
+                                    
+                                    <!-- Consultant 2 -->
+                                    <div class="consultant-card bg-white border border-gray-200 rounded-xl p-3 sm:p-4 cursor-pointer" data-consultant="priya">
+                                        <div class="flex items-center mb-2 sm:mb-3">
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                                                <i class="fas fa-user text-green-600 text-sm sm:text-base"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-gray-800 text-sm sm:text-base">Priya Sharma</h5>
+                                                <p class="text-gray-600 text-xs sm:text-sm">UK & Europe Expert</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center text-xs sm:text-sm text-gray-600 mb-1 sm:mb-2">
+                                            <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                            <span class="font-medium">4.8</span>
+                                            <span class="mx-1">•</span>
+                                            <span>10 years experience</span>
+                                        </div>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Expert in UK student visas and European Schengen visas.</p>
+                                    </div>
+                                    
+                                    <!-- Consultant 3 -->
+                                    <div class="consultant-card bg-white border border-gray-200 rounded-xl p-3 sm:p-4 cursor-pointer" data-consultant="amit">
+                                        <div class="flex items-center mb-2 sm:mb-3">
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                                                <i class="fas fa-user text-purple-600 text-sm sm:text-base"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-gray-800 text-sm sm:text-base">Amit Patel</h5>
+                                                <p class="text-gray-600 text-xs sm:text-sm">Australia & NZ Expert</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center text-xs sm:text-sm text-gray-600 mb-1 sm:mb-2">
+                                            <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                            <span class="font-medium">4.9</span>
+                                            <span class="mx-1">•</span>
+                                            <span>8 years experience</span>
+                                        </div>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Specialized in Australian skilled migration and student visas.</p>
+                                    </div>
+                                    
+                                    <!-- Consultant 4 -->
+                                    <div class="consultant-card bg-white border border-gray-200 rounded-xl p-3 sm:p-4 cursor-pointer" data-consultant="neha">
+                                        <div class="flex items-center mb-2 sm:mb-3">
+                                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-2 sm:mr-3">
+                                                <i class="fas fa-user text-yellow-600 text-sm sm:text-base"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-gray-800 text-sm sm:text-base">Neha Gupta</h5>
+                                                <p class="text-gray-600 text-xs sm:text-sm">Business Visa Specialist</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center text-xs sm:text-sm text-gray-600 mb-1 sm:mb-2">
+                                            <i class="fas fa-star text-yellow-400 mr-1 text-xs"></i>
+                                            <span class="font-medium">4.7</span>
+                                            <span class="mx-1">•</span>
+                                            <span>9 years experience</span>
+                                        </div>
+                                        <p class="text-gray-600 text-xs sm:text-sm">Expert in corporate visas and business immigration.</p>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">Consultation Mode</h4>
+                                <div class="flex flex-wrap gap-3 sm:gap-4 mb-4 sm:mb-6">
+                                    <div class="flex items-center">
+                                        <input type="radio" id="mode-online" name="consultation-mode" value="online" class="mr-2" checked>
+                                        <label for="mode-online" class="text-gray-700 text-sm sm:text-base">Video Call</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="mode-phone" name="consultation-mode" value="phone" class="mr-2">
+                                        <label for="mode-phone" class="text-gray-700 text-sm sm:text-base">Phone Call</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="radio" id="mode-inperson" name="consultation-mode" value="inperson" class="mr-2">
+                                        <label for="mode-inperson" class="text-gray-700 text-sm sm:text-base">In-Person</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Calendar & Time Selection -->
+                            <div>
+                                <h4 class="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">Select Date & Time</h4>
+                                
+                                <!-- Calendar -->
+                                <div class="bg-gray-50 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6">
+                                    <div class="flex justify-between items-center mb-3 sm:mb-4">
+                                        <button class="text-gray-500 hover:text-gray-700 text-sm">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <div class="font-bold text-gray-800 text-sm sm:text-base">October 2023</div>
+                                        <button class="text-gray-500 hover:text-gray-700 text-sm">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs sm:text-sm font-medium text-gray-500 mb-1 sm:mb-2">
+                                        <div>Sun</div>
+                                        <div>Mon</div>
+                                        <div>Tue</div>
+                                        <div>Wed</div>
+                                        <div>Thu</div>
+                                        <div>Fri</div>
+                                        <div>Sat</div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-7 gap-1 sm:gap-2">
+                                        <!-- Calendar days would be generated dynamically in a real application -->
+                                        <div class="calendar-day disabled">24</div>
+                                        <div class="calendar-day disabled">25</div>
+                                        <div class="calendar-day disabled">26</div>
+                                        <div class="calendar-day disabled">27</div>
+                                        <div class="calendar-day disabled">28</div>
+                                        <div class="calendar-day disabled">29</div>
+                                        <div class="calendar-day">30</div>
+                                        <div class="calendar-day">1</div>
+                                        <div class="calendar-day">2</div>
+                                        <div class="calendar-day">3</div>
+                                        <div class="calendar-day">4</div>
+                                        <div class="calendar-day">5</div>
+                                        <div class="calendar-day">6</div>
+                                        <div class="calendar-day">7</div>
+                                        <div class="calendar-day">8</div>
+                                        <div class="calendar-day">9</div>
+                                        <div class="calendar-day selected">10</div>
+                                        <div class="calendar-day">11</div>
+                                        <div class="calendar-day">12</div>
+                                        <div class="calendar-day">13</div>
+                                        <div class="calendar-day">14</div>
+                                        <div class="calendar-day">15</div>
+                                        <div class="calendar-day">16</div>
+                                        <div class="calendar-day">17</div>
+                                        <div class="calendar-day">18</div>
+                                        <div class="calendar-day">19</div>
+                                        <div class="calendar-day">20</div>
+                                        <div class="calendar-day">21</div>
+                                        <div class="calendar-day">22</div>
+                                        <div class="calendar-day">23</div>
+                                        <div class="calendar-day">24</div>
+                                        <div class="calendar-day">25</div>
+                                        <div class="calendar-day">26</div>
+                                        <div class="calendar-day">27</div>
+                                        <div class="calendar-day">28</div>
+                                        <div class="calendar-day">29</div>
+                                        <div class="calendar-day">30</div>
+                                        <div class="calendar-day">31</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Time Slots -->
+                                <h5 class="font-bold text-gray-800 mb-2 sm:mb-3 text-sm sm:text-base">Available Time Slots</h5>
+                                <div class="grid grid-cols-2 gap-2 sm:gap-3">
+                                    <div class="time-slot">9:00 AM</div>
+                                    <div class="time-slot">9:30 AM</div>
+                                    <div class="time-slot">10:00 AM</div>
+                                    <div class="time-slot">10:30 AM</div>
+                                    <div class="time-slot selected">11:00 AM</div>
+                                    <div class="time-slot">11:30 AM</div>
+                                    <div class="time-slot">2:00 PM</div>
+                                    <div class="time-slot">2:30 PM</div>
+                                    <div class="time-slot">3:00 PM</div>
+                                    <div class="time-slot">3:30 PM</div>
+                                    <div class="time-slot">4:00 PM</div>
+                                    <div class="time-slot">4:30 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between mt-6 sm:mt-8">
+                            <button id="back-to-step-1" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Back
+                            </button>
+                            <button id="next-to-step-3" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Next: Your Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Personal Details -->
+                    <div id="step-3" class="form-step">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Your Contact Details</h3>
+                        <p class="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">Please provide your contact information so we can confirm your appointment.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                            <div>
+                                <label for="first-name" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">First Name</label>
+                                <input type="text" id="first-name" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Last Name</label>
+                                <input type="text" id="last-name" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your last name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Email Address</label>
+                                <input type="email" id="email" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your email">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Phone Number</label>
+                                <input type="tel" id="phone" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your phone number">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="service" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Service Interested In</label>
+                                <div class="custom-select">
+                                    <select id="service" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base">
+                                        <option value="">Select a service</option>
+                                        <option value="study">Study Visa</option>
+                                        <option value="visitor">Visitor Visa</option>
+                                        <option value="business">Business Visa</option>
+                                        <option value="dependent">Dependent Visa</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="destination" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Destination Country</label>
+                                <div class="custom-select">
+                                    <select id="destination" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base">
+                                        <option value="">Select a country</option>
+                                        <option value="usa">United States</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="ireland">Ireland</option>
+                                        <option value="canada">Canada</option>
+                                        <option value="australia">Australia</option>
+                                        <option value="germany">Germany</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="message" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Additional Notes (Optional)</label>
+                                <textarea id="message" rows="3" class="w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Any specific questions or details you'd like to share..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button id="back-to-step-2" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Back
+                            </button>
+                            <button id="next-to-step-4" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Next: Confirmation
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Confirmation -->
+                    <div id="step-4" class="form-step">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Confirm Your Consultation</h3>
+                        <p class="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">Please review your consultation details before booking.</p>
+                        
+                        <div class="bg-gray-50 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2 sm:mb-3 text-sm sm:text-base">Consultation Details</h4>
+                                    <div class="space-y-2 text-gray-600 text-sm sm:text-base">
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Service:</span>
+                                            <span id="review-service">Visitor Visa</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Consultant:</span>
+                                            <span id="review-consultant">Rajesh Kumar</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Date & Time:</span>
+                                            <span id="review-datetime">Oct 10, 2023 at 11:00 AM</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Mode:</span>
+                                            <span id="review-mode">Video Call</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Duration:</span>
+                                            <span>30 minutes</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-24 sm:w-32 font-medium">Cost:</span>
+                                            <span class="text-green-600 font-bold">FREE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2 sm:mb-3 text-sm sm:text-base">Your Information</h4>
+                                    <div class="space-y-2 text-gray-600 text-sm sm:text-base">
+                                        <div class="flex">
+                                            <span class="w-20 sm:w-24 font-medium">Name:</span>
+                                            <span id="review-name">-</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-20 sm:w-24 font-medium">Email:</span>
+                                            <span id="review-email">-</span>
+                                        </div>
+                                        <div class="flex">
+                                            <span class="w-20 sm:w-24 font-medium">Phone:</span>
+                                            <span id="review-phone">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-4 sm:mb-6">
+                            <input type="checkbox" id="terms" class="mt-1 mr-3">
+                            <label for="terms" class="text-gray-700 text-xs sm:text-sm">
+                                I agree to the <a href="#" class="text-yellow-600 hover:underline">Terms of Service</a> and <a href="#" class="text-yellow-600 hover:underline">Privacy Policy</a>. I consent to receiving communication from ViswaDisha Overseas regarding my consultation.
+                            </label>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button id="back-to-step-3" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Back
+                            </button>
+                            <button id="confirm-booking" class="bg-green-600 hover:bg-green-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Consult With Us -->
+    <section class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10 sm:mb-16">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3 sm:mb-4">Why Consult With Our Experts?</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">Our visa consultants bring years of experience and specialized knowledge to guide you through the complex visa process.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <div class="text-center">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-chart-line text-blue-600 text-lg sm:text-xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">95% Success Rate</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Our expert guidance has helped thousands of clients successfully obtain their visas.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-clock text-green-600 text-lg sm:text-xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Save Time & Effort</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Avoid common mistakes and streamline your application with professional advice.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-12 h-12 sm:w-16 sm:h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                            <i class="fas fa-user-shield text-purple-600 text-lg sm:text-xl"></i>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Personalized Strategy</h3>
+                        <p class="text-gray-600 text-sm sm:text-base">Get a customized visa roadmap based on your specific profile and goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 sm:py-20 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3 sm:mb-4">Consultation FAQs</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">Common questions about our consultation process</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">What should I prepare for the consultation?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">It's helpful to have basic information about your education, work experience, and travel history. If you have specific questions, jot them down beforehand.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Is the consultation really free?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Yes, your initial 30-minute consultation is completely free with no obligation. This allows us to understand your needs and provide initial guidance.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">What if I need to reschedule?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">You can reschedule your appointment up to 24 hours in advance through your confirmation email or by calling our office.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Will I receive a consultation summary?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Yes, after your consultation, we'll email you a summary of our discussion, recommended next steps, and any documents you may need.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
+        <div class="page-container">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Viswa<span class="text-yellow-600">Disha</span></h3>
+                        <p class="text-gray-400 text-sm sm:text-base">Your trusted partner for global visa solutions since 2010.</p>
+                        <div class="flex space-x-4 mt-4 sm:mt-6">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-facebook-f text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-twitter text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-instagram text-sm sm:text-base"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Home</a></li>
+                            <li><a href="./services.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Services</a></li>
+                            <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">About Us</a></li>
+                            <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Services</h4>
+                        <ul class="space-y-2">
+                            <li><a href="./services.html#study" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Study Visa</a></li>
+                            <li><a href="./services.html#visitor" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Visitor Visa</a></li>
+                            <li><a href="./services.html#business" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Business Visa</a></li>
+                            <li><a href="./services.html#dependent" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Dependent Visa</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Contact Info</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">Hyderabad, Kapra, ECIL, Telangana, Hyd - 500062</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">+91 99519 99907</span> 
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">+91 81859 01086</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-envelope text-yellow-600 mr-2 text-sm"></i>
+                                <span class="text-gray-400 text-sm sm:text-base">reach@viswadisha.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-gray-400">
+                    <p class="text-sm sm:text-base">&copy; 2025 ViswaDisha Overseas. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Multi-step form functionality
+            let currentStep = 1;
+            const totalSteps = 4;
+            const progressFill = document.getElementById('progress-fill');
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = (currentStep / totalSteps) * 100;
+                progressFill.style.width = `${progress}%`;
+            }
+            
+            // Show current step
+            function showStep(stepNumber) {
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById(`step-${stepNumber}`).classList.add('active');
+                
+                // Update step indicators
+                document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                    const stepNum = index + 1;
+                    if (stepNum < currentStep) {
+                        indicator.className = 'step-indicator step-completed';
+                        indicator.innerHTML = '<i class="fas fa-check text-xs"></i>';
+                    } else if (stepNum === currentStep) {
+                        indicator.className = 'step-indicator step-active';
+                        indicator.textContent = stepNum;
+                    } else {
+                        indicator.className = 'step-indicator step-inactive';
+                        indicator.textContent = stepNum;
+                    }
+                });
+            }
+            
+            // Service selection
+            document.querySelectorAll('.service-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.service-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Consultant selection
+            document.querySelectorAll('.consultant-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.consultant-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Calendar day selection
+            document.querySelectorAll('.calendar-day:not(.disabled)').forEach(day => {
+                day.addEventListener('click', function() {
+                    document.querySelectorAll('.calendar-day').forEach(d => {
+                        d.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Time slot selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Navigation between steps
+            document.getElementById('next-to-step-2').addEventListener('click', function() {
+                currentStep = 2;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            document.getElementById('back-to-step-1').addEventListener('click', function() {
+                currentStep = 1;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            document.getElementById('next-to-step-3').addEventListener('click', function() {
+                currentStep = 3;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            document.getElementById('back-to-step-2').addEventListener('click', function() {
+                currentStep = 2;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            document.getElementById('next-to-step-4').addEventListener('click', function() {
+                // Update review section with entered data
+                document.getElementById('review-name').textContent = 
+                    `${document.getElementById('first-name').value} ${document.getElementById('last-name').value}`;
+                document.getElementById('review-email').textContent = document.getElementById('email').value;
+                document.getElementById('review-phone').textContent = document.getElementById('phone').value;
+                
+                currentStep = 4;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            document.getElementById('back-to-step-3').addEventListener('click', function() {
+                currentStep = 3;
+                showStep(currentStep);
+                updateProgress();
+            });
+            
+            // Confirm booking
+            document.getElementById('confirm-booking').addEventListener('click', function() {
+                if (document.getElementById('terms').checked) {
+                    alert('Thank you! Your consultation has been booked successfully. You will receive a confirmation email shortly.');
+                    // In a real application, you would submit the form data to a server here
+                } else {
+                    alert('Please accept the terms and conditions to proceed.');
+                }
+            });
+            
+            // Initialize
+            updateProgress();
+            showStep(currentStep);
+
+            // Simple animation on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

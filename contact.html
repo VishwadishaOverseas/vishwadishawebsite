@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ViswaDisha Overseas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light: #f7fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+        
+        /* Enhanced Container Padding */
+        .page-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .page-container {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .page-container {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        
+        .contact-hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flight-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .airplane {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #d4af37;
+            animation: fly 15s linear infinite;
+        }
+        
+        .airplane:nth-child(1) {
+            top: 20%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+        
+        .airplane:nth-child(2) {
+            top: 40%;
+            animation-delay: 5s;
+            animation-duration: 25s;
+        }
+        
+        .airplane:nth-child(3) {
+            top: 60%;
+            animation-delay: 10s;
+            animation-duration: 18s;
+        }
+        
+        @keyframes fly {
+            0% {
+                left: -50px;
+                transform: rotate(0deg);
+            }
+            10% {
+                transform: rotate(5deg);
+            }
+            20% {
+                transform: rotate(-3deg);
+            }
+            30% {
+                transform: rotate(4deg);
+            }
+            40% {
+                transform: rotate(-2deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+            60% {
+                transform: rotate(-1deg);
+            }
+            70% {
+                transform: rotate(2deg);
+            }
+            80% {
+                transform: rotate(0deg);
+            }
+            100% {
+                left: 100%;
+                transform: rotate(0deg);
+            }
+        }
+        
+        .contact-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #d4af37, #fbbf24);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        #google-map {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            max-width: 200px;
+        }
+        
+        .map-overlay h3 {
+            font-weight: bold;
+            color: #1a365d;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .map-overlay p {
+            font-size: 0.8rem;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .office-card {
+            transition: all 0.3s ease;
+        }
+        
+        .office-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .directions-btn {
+            background: #d4af37;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .directions-btn:hover {
+            background: #b8941f;
+        }
+
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .stats-counter {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .map-container {
+                height: 250px;
+            }
+            
+            .map-overlay {
+                max-width: 180px;
+                padding: 10px;
+            }
+            
+            .airplane {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .map-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header Section -->
+    <header class="fixed w-full z-50 bg-white shadow-md">
+        <div class="page-container py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="./index.html" ><img src="./viswadishalogo.jpeg" alt="ViswaDisha Logo" class="h-12 sm:h-16 w-auto"></a>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="./index.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Home</a>
+                <a href="./services.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">Services</a>
+                <a href="./about.html" class="text-gray-700 hover:text-yellow-600 font-medium transition-colors">About Us</a>
+                <a href="./contact.html" class="text-yellow-600 font-medium">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="./consultation.html" class="hidden md:block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-md transition-colors">
+                    Free Consultation
+                </a>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed inset-0 z-40 bg-white md:hidden" id="mobile-menu">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h1 class="text-xl font-bold text-gray-800">Viswa<span class="text-yellow-600">Disha</span></h1>
+                <button class="text-gray-700" id="close-mobile-menu">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <a href="./index.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Home</a>
+                <a href="./services.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">Services</a>
+                <a href="./about.html" class="block py-2 text-gray-700 hover:text-yellow-600 font-medium border-b border-gray-100">About Us</a>
+                <a href="./contact.html" class="block py-2 text-yellow-600 font-medium border-b border-gray-100">Contact</a>
+                <a href="./consultation.html" class="block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-3 rounded-md text-center font-medium mt-4">
+                    Free Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero pt-32 pb-20 text-white">
+        <div class="flight-path">
+            <div class="airplane">
+                <i class="fas fa-plane"></i>
+            </div>
+            <div class="airplane">
+                <i class="fas fa-plane"></i>
+            </div>
+            <div class="airplane">
+                <i class="fas fa-plane"></i>
+            </div>
+        </div>
+        <div class="page-container relative z-10">
+            <div class="max-w-3xl animate-fade-in">
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6">Let's Connect Your Global Journey</h1>
+                <p class="text-lg sm:text-xl mb-6 sm:mb-8 font-light">Reach out to our visa experts and take the first step towards your international dreams.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#contact-form" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-3 rounded-md font-medium transition-colors text-center">
+                        Send Message
+                    </a>
+                    <a href="#virtual-office" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-6 py-3 rounded-md font-medium transition-colors text-center">
+                        Virtual Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods Section -->
+    <section class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Multiple Ways to Connect</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">Choose the most convenient way to get in touch with our visa experts.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Contact Method 1 -->
+                <div class="contact-card bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-phone-alt text-blue-600 text-xl sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-3 sm:mb-4">Call Us</h3>
+                    <p class="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">Speak directly with our visa consultants for immediate assistance.</p>
+                    <div class="text-blue-600 font-bold text-base sm:text-lg">+91 99519 99907</div>
+                    <div class="text-gray-500 text-xs sm:text-sm mt-2">Mon-Sat, 9:00 AM - 7:00 PM</div>
+                </div>
+                
+                <!-- Contact Method 2 -->
+                <div class="contact-card bg-gradient-to-br from-green-50 to-teal-100 rounded-xl p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-envelope text-green-600 text-xl sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-3 sm:mb-4">Email Us</h3>
+                    <p class="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">Send us your queries and we'll respond within 24 hours.</p>
+                    <div class="text-green-600 font-bold text-base sm:text-lg">reach@viswadisha.com</div>
+                    <div class="text-gray-500 text-xs sm:text-sm mt-2">We respond to all emails promptly</div>
+                </div>
+                
+                <!-- Contact Method 3 -->
+                <div class="contact-card bg-gradient-to-br from-purple-50 to-pink-100 rounded-xl p-6 sm:p-8 text-center">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                        <i class="fas fa-video text-purple-600 text-xl sm:text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-3 sm:mb-4">Virtual Consultation</h3>
+                    <p class="text-gray-600 mb-4 sm:mb-6 text-sm sm:text-base">Schedule a video consultation from the comfort of your home.</p>
+                    <div class="text-purple-600 font-bold text-base sm:text-lg">Book Appointment</div>
+                    <div class="text-gray-500 text-xs sm:text-sm mt-2">Available across India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Office Section -->
+    <section id="virtual-office" class="py-12 sm:py-20 bg-gray-100">
+        <div class="page-container">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Our Virtual Presence</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">We connect with clients across India through our virtual consultation platform.</p>
+            </div>
+            
+            <!-- Virtual Office Visualization -->
+            <div class="map-container mb-8 sm:mb-12 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                <div class="text-center text-white p-8">
+                    <i class="fas fa-globe-asia text-4xl sm:text-5xl mb-4"></i>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2">Serving Clients Across India</h3>
+                    <p class="max-w-md mx-auto">Our virtual presence allows us to serve clients from anywhere in India with the same quality of service.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 mt-8 sm:mt-12">
+                <!-- Service Details -->
+                <div class="office-card bg-white rounded-xl p-6 sm:p-8 shadow-md">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Our Service Approach</h3>
+                    <div class="space-y-3 sm:space-y-4 text-gray-600">
+                        <div class="flex items-start">
+                            <i class="fas fa-laptop-house text-yellow-600 mt-1 mr-2 sm:mr-3 w-4 sm:w-5"></i>
+                            <div>
+                                <p class="font-medium text-sm sm:text-base">Virtual Consultations</p>
+                                <p class="text-xs sm:text-sm">Comprehensive video consultations from anywhere in India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-file-upload text-yellow-600 mt-1 mr-2 sm:mr-3 w-4 sm:w-5"></i>
+                            <div>
+                                <p class="font-medium text-sm sm:text-base">Digital Document Processing</p>
+                                <p class="text-xs sm:text-sm">Secure online document submission and processing</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-headset text-yellow-600 mt-1 mr-2 sm:mr-3 w-4 sm:w-5"></i>
+                            <div>
+                                <p class="font-medium text-sm sm:text-base">Dedicated Support</p>
+                                <p class="text-xs sm:text-sm">Personalized support throughout your visa journey</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-shield-alt text-yellow-600 mt-1 mr-2 sm:mr-3 w-4 sm:w-5"></i>
+                            <div>
+                                <p class="font-medium text-sm sm:text-base">Secure Communication</p>
+                                <p class="text-xs sm:text-sm">End-to-end encrypted communication for your privacy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Why Virtual Consultation -->
+                <div class="office-card bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-6 sm:p-8 shadow-md">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Benefits of Virtual Consultation</h3>
+                    <p class="text-gray-700 mb-3 sm:mb-4 text-sm sm:text-base">Our virtual consultation model offers numerous advantages for our clients across India:</p>
+                    <ul class="space-y-1 sm:space-y-2 text-gray-700 text-sm sm:text-base">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2 text-xs sm:text-sm"></i>
+                            <span>Save time and travel expenses</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2 text-xs sm:text-sm"></i>
+                            <span>Consult from the comfort of your home</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2 text-xs sm:text-sm"></i>
+                            <span>Flexible scheduling options</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-2 text-xs sm:text-sm"></i>
+                            <span>Access to experts regardless of location</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 sm:mt-6 p-3 sm:p-4 bg-white rounded-lg">
+                        <p class="text-xs sm:text-sm text-gray-600 italic">"Our virtual presence allows us to serve clients across India with the same personalized attention and expertise, breaking geographical barriers."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact-form" class="py-12 sm:py-20 bg-white">
+        <div class="page-container">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-start">
+                <div class="animate-fade-in">
+                    <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-4 sm:mb-6">Send Us a Message</h2>
+                    <p class="text-gray-700 mb-6 sm:mb-8 text-sm sm:text-base font-light">Fill out the form below and our visa experts will get back to you within 24 hours. We're here to answer all your questions and guide you through the visa process.</p>
+                    
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <i class="fas fa-shield-alt text-yellow-600 text-sm sm:text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1 sm:mb-2">Confidential & Secure</h3>
+                                <p class="text-gray-600 text-sm sm:text-base">Your information is protected with enterprise-grade security. We respect your privacy.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <i class="fas fa-clock text-blue-600 text-sm sm:text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1 sm:mb-2">Quick Response</h3>
+                                <p class="text-gray-600 text-sm sm:text-base">We respond to all inquiries within 24 hours, often much sooner.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                                <i class="fas fa-user-check text-green-600 text-sm sm:text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-1 sm:mb-2">Expert Guidance</h3>
+                                <p class="text-gray-600 text-sm sm:text-base">Our experienced consultants provide personalized advice for your specific situation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <form class="space-y-4 sm:space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                            <div>
+                                <label for="first-name" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">First Name</label>
+                                <input type="text" id="first-name" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your first name">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Last Name</label>
+                                <input type="text" id="last-name" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Email Address</label>
+                            <input type="email" id="email" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your email">
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Service Interested In</label>
+                            <select id="service" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base">
+                                <option value="">Select a service</option>
+                                <option value="study">Study Visa</option>
+                                <option value="visitor">Visitor Visa</option>
+                                <option value="business">Business Visa</option>
+                                <option value="dependent">Dependent Visa</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="destination" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Destination Country</label>
+                            <select id="destination" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base">
+                                <option value="">Select a country</option>
+                                <option value="usa">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ireland">Ireland</option>
+                                <option value="canada">Canada</option>
+                                <option value="australia">Australia</option>
+                                <option value="germany">Germany</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2 text-sm sm:text-base">Your Message</label>
+                            <textarea id="message" rows="4" class="form-input w-full px-3 sm:px-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 sm:py-20 bg-gray-100">
+        <div class="page-container">
+            <div class="text-center mb-10 sm:mb-16 animate-fade-in">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-3 sm:mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base font-light">Quick answers to common questions about our services and processes.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">Do I need to visit an office in person?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Not at all! We offer comprehensive virtual consultations via video calls, phone, and email. Our digital-first approach allows us to serve clients across India without the need for physical visits.</p>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">What documents do I need for my first consultation?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">For your first consultation, we recommend having your passport, educational certificates, and any previous visa documents if applicable. We'll provide a complete checklist based on your specific visa requirements during the consultation.</p>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-xl p-4 sm:p-6 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2">How do virtual consultations work?</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">After booking a consultation, you'll receive a link to join a secure video call at your scheduled time. You can share documents securely through our encrypted portal, and our experts will guide you through the entire process remotely.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 sm:mt-12">
+                <a href="./consultation.html" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md font-medium transition-colors text-sm sm:text-base">
+                    Book Free Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 sm:py-20 bg-gradient-to-r from-blue-900 to-purple-800 text-white">
+        <div class="page-container text-center">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-4 sm:mb-6">Ready to Begin Your Journey?</h2>
+            <p class="text-lg sm:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto font-light">Contact us today for a free consultation and let us help you achieve your international dreams.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="./consultation.html" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 sm:px-8 py-3 rounded-md text-sm sm:text-lg font-medium transition-colors">
+                    Book Free Consultation
+                </a>
+                <a href="tel:+919951999907" class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white px-6 sm:px-8 py-3 rounded-md text-sm sm:text-lg font-medium transition-colors">
+                    Call Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 sm:py-12">
+        <div class="page-container">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Viswa<span class="text-yellow-600">Disha</span></h3>
+                    <p class="text-gray-400 text-sm sm:text-base">Your trusted partner for global visa solutions since 2010.</p>
+                    <div class="flex space-x-4 mt-4 sm:mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-sm sm:text-base"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-sm sm:text-base"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-sm sm:text-base"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in text-sm sm:text-base"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Home</a></li>
+                        <li><a href="./services.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Services</a></li>
+                        <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">About Us</a></li>
+                        <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="./services.html#study" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Study Visa</a></li>
+                        <li><a href="./services.html#visitor" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Visitor Visa</a></li>
+                        <li><a href="./services.html#business" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Business Visa</a></li>
+                        <li><a href="./services.html#dependent" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base">Dependent Visa</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-base sm:text-lg font-bold mb-3 sm:mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                            <span class="text-gray-400 text-sm sm:text-base">+91 99519 99907</span> 
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-yellow-600 mr-2 text-sm"></i>
+                            <span class="text-gray-400 text-sm sm:text-base">+91 81859 01086</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-600 mr-2 text-sm"></i>
+                            <span class="text-gray-400 text-sm sm:text-base">reach@viswadisha.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-globe text-yellow-600 mr-2 text-sm"></i>
+                            <span class="text-gray-400 text-sm sm:text-base">Serving Clients Across India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-gray-400">
+                <p class="text-sm sm:text-base">&copy; 2025 ViswaDisha Overseas. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeMobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+
+            // Simple animation on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
